@@ -22,6 +22,9 @@
 
   const emailValide = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email).trim());
 
-  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide };
+  const totalPanier = (ids, catalogue) =>
+    ids.reduce((somme, id) => somme + (catalogue.find((f) => f.id === id)?.prix ?? 0), 0);
+
+  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, totalPanier };
   if (typeof module !== "undefined") module.exports = root.Utils;
 })(typeof window !== "undefined" ? window : globalThis);
