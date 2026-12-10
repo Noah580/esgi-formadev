@@ -33,6 +33,13 @@
     return erreurs;
   }
 
-  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, totalPanier, validerContact };
+  function validerConnexion({ email = "", mdp = "" } = {}) {
+    const erreurs = {};
+    if (!emailValide(email)) erreurs.email = "Indiquez une adresse e-mail valide.";
+    if (String(mdp).length < 8) erreurs.mdp = "Le mot de passe doit faire au moins 8 caractères.";
+    return erreurs;
+  }
+
+  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, totalPanier, validerContact, validerConnexion };
   if (typeof module !== "undefined") module.exports = root.Utils;
 })(typeof window !== "undefined" ? window : globalThis);
