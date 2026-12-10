@@ -186,6 +186,14 @@ p{margin:0 0 1rem}
 
 /* Pages panier, contact et connexion */
 .page{padding-bottom:var(--space-section)}
+.page--narrow{max-width:40rem}
+.form{display:grid;gap:1.25rem;margin-top:2rem}
+.field{display:grid;gap:.4rem}
+.field label{font-weight:600}
+.textarea{height:auto;min-height:9rem;padding-block:1rem;border-radius:var(--radius-card);resize:vertical;font:inherit}
+.field__error{min-height:1.2rem;margin:0;color:var(--primary-deep);font-size:.85rem;font-weight:600}
+.form .btn{justify-self:start}
+.form__note{color:var(--grey);font-size:.85rem}
 .cart{display:grid;gap:2rem}
 .cart__list{display:grid;gap:1rem;list-style:none;margin:0;padding:0}
 .cart__item{display:grid;grid-template-columns:96px 1fr;gap:.75rem 1rem;align-items:center;padding:10px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-card)}
