@@ -78,3 +78,12 @@ describe("totalPanier", () => {
     expect(Utils.totalPanier([], FORMATIONS)).toBe(0);
   });
 });
+
+describe("validerContact", () => {
+  it("accepte un formulaire complet", () => {
+    expect(Utils.validerContact({ nom: "Ada", email: "ada@ecole.fr", message: "Bonjour, une question." })).toEqual({});
+  });
+  it("signale chaque champ invalide", () => {
+    expect(Object.keys(Utils.validerContact({ nom: "", email: "x", message: "court" }))).toEqual(["nom", "email", "message"]);
+  });
+});
