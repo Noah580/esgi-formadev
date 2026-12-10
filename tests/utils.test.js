@@ -87,3 +87,12 @@ describe("validerContact", () => {
     expect(Object.keys(Utils.validerContact({ nom: "", email: "x", message: "court" }))).toEqual(["nom", "email", "message"]);
   });
 });
+
+describe("validerConnexion", () => {
+  it("accepte un e-mail valide et un mot de passe de 8 caractères", () => {
+    expect(Utils.validerConnexion({ email: "ada@ecole.fr", mdp: "12345678" })).toEqual({});
+  });
+  it("refuse un mot de passe trop court", () => {
+    expect(Utils.validerConnexion({ email: "ada@ecole.fr", mdp: "1234" })).toHaveProperty("mdp");
+  });
+});
