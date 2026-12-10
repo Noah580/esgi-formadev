@@ -67,3 +67,14 @@ describe("cohérence du catalogue", () => {
     expect(f.programme.reduce((t, m) => t + m.heures, 0)).toBe(f.heures);
   });
 });
+
+describe("totalPanier", () => {
+  it("additionne les prix des formations du panier", () => {
+    const ids = FORMATIONS.slice(0, 2).map((f) => f.id);
+    expect(Utils.totalPanier(ids, FORMATIONS)).toBe(FORMATIONS[0].prix + FORMATIONS[1].prix);
+  });
+  it("ignore les identifiants inconnus et vaut 0 pour un panier vide", () => {
+    expect(Utils.totalPanier(["inconnue"], FORMATIONS)).toBe(0);
+    expect(Utils.totalPanier([], FORMATIONS)).toBe(0);
+  });
+});
