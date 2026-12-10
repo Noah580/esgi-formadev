@@ -67,3 +67,32 @@ describe("cohérence du catalogue", () => {
     expect(f.programme.reduce((t, m) => t + m.heures, 0)).toBe(f.heures);
   });
 });
+
+describe("totalPanier", () => {
+  it("additionne les prix des formations du panier", () => {
+    const ids = FORMATIONS.slice(0, 2).map((f) => f.id);
+    expect(Utils.totalPanier(ids, FORMATIONS)).toBe(FORMATIONS[0].prix + FORMATIONS[1].prix);
+  });
+  it("ignore les identifiants inconnus et vaut 0 pour un panier vide", () => {
+    expect(Utils.totalPanier(["inconnue"], FORMATIONS)).toBe(0);
+    expect(Utils.totalPanier([], FORMATIONS)).toBe(0);
+  });
+});
+
+describe("validerContact", () => {
+  it("accepte un formulaire complet", () => {
+    expect(Utils.validerContact({ nom: "Ada", email: "ada@ecole.fr", message: "Bonjour, une question." })).toEqual({});
+  });
+  it("signale chaque champ invalide", () => {
+    expect(Object.keys(Utils.validerContact({ nom: "", email: "x", message: "court" }))).toEqual(["nom", "email", "message"]);
+  });
+});
+
+describe("validerConnexion", () => {
+  it("accepte un e-mail valide et un mot de passe de 8 caractères", () => {
+    expect(Utils.validerConnexion({ email: "ada@ecole.fr", mdp: "12345678" })).toEqual({});
+  });
+  it("refuse un mot de passe trop court", () => {
+    expect(Utils.validerConnexion({ email: "ada@ecole.fr", mdp: "1234" })).toHaveProperty("mdp");
+  });
+});
